@@ -1,9 +1,11 @@
 from flask import Flask, session, render_template
+from flask_cors import CORS
 import os
 from src.api import parse
 from configs.logging_config import logger
 
 app = Flask(__name__)
+CORS(app)
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'default_secret_key')
 
 # 注册API蓝图
