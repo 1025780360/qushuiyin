@@ -26,4 +26,4 @@ EXPOSE 8051
 
 # 启动命令使用 gunicorn 运行（生产环境推荐）
 # --workers 可以根据服务器 CPU 核心数进行调整
-CMD ["gunicorn", "--workers", "3", "--bind", "0.0.0.0:8051", "app:app"]
+CMD exec gunicorn --workers 2 --bind 0.0.0.0:${PORT:-8051} app:app
